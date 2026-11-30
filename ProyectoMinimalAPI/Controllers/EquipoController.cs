@@ -17,10 +17,10 @@ public class EquipoController : ControllerBase
         _service = service ?? throw new ArgumentNullException(nameof(service));
     }
 
-    [HttpGet]
+    [HttpGet("Obtener todos")]
     public IActionResult Get() => Ok(_service.ObtenerTodos());
 
-    [HttpGet("{id}")]
+    [HttpGet("Obtener por ID")]
     public IActionResult GetById(int id)
     {
         try
@@ -34,7 +34,7 @@ public class EquipoController : ControllerBase
         }
     }
 
-    [HttpGet("nombre/{nombre}")]
+    [HttpGet("Obtener por nombre")]
     public IActionResult GetByNombre(string nombre)
     {
         try
@@ -48,7 +48,7 @@ public class EquipoController : ControllerBase
         }
     }
 
-    [HttpPost]
+    [HttpPost("Crear equipo")]
     public IActionResult Create([FromBody] CrearEquipoRequest request)
     {
         try
@@ -78,7 +78,7 @@ public class EquipoController : ControllerBase
         return new Equipo { Nombre = request.Nombre };
     }
 
-    [HttpDelete("borrar")]
+    [HttpDelete("Borrar por ID")]
     public IActionResult Borrar([FromBody] BorrarEquipoPorIdRequest request)
     {
         if (request == null)
