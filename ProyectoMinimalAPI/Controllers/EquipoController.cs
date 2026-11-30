@@ -60,7 +60,7 @@ public class EquipoController : ControllerBase
 
             int id = _service.Crear(equipo);
             equipo.Id = id;
-            return CreatedAtAction(nameof(GetById), new { id }, equipo);
+            return CreatedAtAction(nameof(GetById), new { id }, new { mensaje = $"Equipo creado correctamente con id {id}" });
         }
         catch (ArgumentException ex)
         {
@@ -89,7 +89,7 @@ public class EquipoController : ControllerBase
             var filasEliminadas = _service.BorrarPorId(BorrarEntidad(request));
             return filasEliminadas == 0
                 ? NotFound(new { error = "No existe el equipo indicado." })
-                : Ok(new { message = "Equipo eliminado correctamente.", id = request.Id });
+                : Ok(new { message = $"Equipo eliminado correctamente.", id = request.Id });
         }
         catch (ArgumentException ex)
         {

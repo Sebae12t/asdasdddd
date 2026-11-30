@@ -52,3 +52,6 @@ Arreglar /api/PlantillaSuplente/{plantillaId}/{jugadorId}​ que es un DEL
 /api/Puntuacion/jugador/{jugadorId}/mes/{nroMes}/fecha/{nroFecha} no sirve porque no deja poner puntuacion, y ya hay un POST que deja
 
 chequear si funciona el cifrado
+
+
+#  **!!!!!!PONER IDJUGADOR EN EQUIPO PARA VINCULAR LOS JUGADORES CON EL EQUIPO. SIN ESO LA MAQUINA SE CONFUNDE!!!!!!!!!!!!!!!!!!!!!**
