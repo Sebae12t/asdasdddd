@@ -1,0 +1,9 @@
+erDiagram
+    Posicion ||--o{ Jugador : posee
+    Equipo ||--o{ Jugador : pertenece
+    Usuario ||--o| Plantilla : posee
+    Plantilla ||--|{ PlantillaTitular : incluye
+    Plantilla ||--|{ PlantillaSuplente : incluye
+    Jugador ||--|{ PlantillaTitular : esTitular
+    Jugador ||--|{ PlantillaSuplente : esSuplente
+    Jugador ||--o{ Puntuacion : recibe
