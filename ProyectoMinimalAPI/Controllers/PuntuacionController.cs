@@ -16,7 +16,7 @@ public class PuntuacionController : ControllerBase
    public PuntuacionController(ServicePuntuacion service) { _service = service; }
 
 
-   [HttpGet("jugador/{jugadorId}")]
+   [HttpGet("Obtener por idJugador")]
    public IActionResult GetByJugador(int jugadorId)
    {
        try
@@ -29,10 +29,10 @@ public class PuntuacionController : ControllerBase
        }
    }
 
-   [HttpGet]
+   [HttpGet("Obtener todas las puntuaciones")]
     public IActionResult GetAll() => Ok(_service.ObtenerTodas().Select(PuntuacionResponse.DesdePuntuacion));
 
-   [HttpGet("{idPuntuacion}")]
+   [HttpGet("Obtener puntuacion por idPuntuacion")]
    public IActionResult GetById(int idPuntuacion)
    {
        try
@@ -43,14 +43,14 @@ public class PuntuacionController : ControllerBase
        catch (ArgumentException ex) { return BadRequest(new { error = ex.Message }); }
    }
 
-   [HttpGet("mes/{nroMes}")]
+   [HttpGet("Obtener puntuaciones por mes")]
    public IActionResult GetByMes(int nroMes)
    {
     try { return Ok(_service.ObtenerPorMes(nroMes).Select(PuntuacionResponse.DesdePuntuacion)); }
        catch (ArgumentException ex) { return BadRequest(new { error = ex.Message }); }
    }
 
-   [HttpGet("jugador/{jugadorId}/mes/{nroMes}/fecha/{nroFecha}")]
+   [HttpGet("obtener puntuacion por idJugador, nroMes y nroFecha")]
    public IActionResult GetByJugadorMesFecha(int jugadorId, int nroMes, int nroFecha)
    {
        try
@@ -64,7 +64,7 @@ public class PuntuacionController : ControllerBase
    }
 
 
-   [HttpPost]
+   [HttpPost("Registrar puntuacion")]
     public IActionResult Post([FromBody] PuntuacionRequest request)
    {
        if (request == null)
@@ -88,7 +88,7 @@ public class PuntuacionController : ControllerBase
    }
 
 
-   [HttpPost("jugador/{jugadorId}/mes/{nroMes}/fecha/{nroFecha}")]
+   [HttpPost("Poner puntaje")]
     public IActionResult PonerPuntaje(int jugadorId, int nroMes, int nroFecha, [FromBody] PuntuarJugadorRequest request)
    {
        if (request == null)

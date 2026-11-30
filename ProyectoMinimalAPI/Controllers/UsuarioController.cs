@@ -30,7 +30,7 @@ public class UsuarioController : ControllerBase
         }
     }
 
-    [HttpPost("login")]
+    [HttpPost("Login")]
     public IActionResult Login([FromBody] LoginRequest req)
     {
         if (req == null || string.IsNullOrWhiteSpace(req.Password))
@@ -54,7 +54,7 @@ public class UsuarioController : ControllerBase
         return Ok(UsuarioResponse.DesdeUsuario(user));
     }
 
-    [HttpPost("registro")]
+    [HttpPost("Registro")]
     public IActionResult Registro([FromBody] RegistroRequest req)
     {
         if (req == null)
@@ -92,7 +92,7 @@ public class UsuarioController : ControllerBase
         }
     }
 
-    [HttpDelete("borrar")]
+    [HttpDelete("Borrar por idUsuario")]
     public IActionResult Borrar([FromBody] BorrarUsuarioPorIdRequest request)
     {
         if (request == null)

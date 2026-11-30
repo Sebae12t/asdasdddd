@@ -10,10 +10,10 @@ public class PosicionController : ControllerBase
     private readonly ServicePosicion _service;
     public PosicionController(ServicePosicion service) { _service = service; }
 
-    [HttpGet]
+    [HttpGet("Obtener posiciones")]
     public IActionResult Get() => Ok(_service.ObtenerTodas());
 
-    [HttpGet("{id}")]
+    [HttpGet("Obtener posicion por ID")]
     public IActionResult GetById(int id)
     {
         try

@@ -26,8 +26,8 @@ public class ServicePuntuacion
        if (puntuacion.NroMes <= 0 || puntuacion.NroMes > 12)
            errores.Add("El número de mes debe estar entre 1 y 12.");
 
-       if (puntuacion.NroFecha <= 0 || puntuacion.NroFecha >= 50)
-           errores.Add("El número de fecha debe ser menor a 50.");
+       if (puntuacion.NroFecha <= 0 || puntuacion.NroFecha >= 31)
+           errores.Add("El número de fecha debe ser menor a 31.");
 
 
        if (puntuacion.Nota < 1.0m || puntuacion.Nota > 10.0m)
