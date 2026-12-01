@@ -137,7 +137,7 @@ public class PuntuacionController : ControllerBase
        }
    }
 
-   [HttpPut("{idPuntuacion}")]
+   [HttpPut("Actualizar puntuacion existente")]
     public IActionResult Put(int idPuntuacion, [FromBody] PuntuacionUpdateRequest request)
    {
        try
@@ -183,12 +183,12 @@ public class PuntuacionController : ControllerBase
        }
    }
 
-   [HttpDelete("{idPuntuacion}")]
-   public IActionResult Delete(int idPuntuacion)
+   [HttpDelete("Borrar por ID")]
+   public IActionResult Delete(Puntuacion puntuacion)
    {
        try
        {
-           bool ok = _service.BorrarPorId(idPuntuacion);
+           bool ok = _service.BorrarPorId(puntuacion);
            return ok ? Ok(new { message = "Puntuación eliminada con éxito." })
                      : NotFound(new { error = "No existe la puntuación indicada." });
        }

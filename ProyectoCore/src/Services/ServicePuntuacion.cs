@@ -56,11 +56,14 @@ public class ServicePuntuacion
     return _repo.ActualizarPuntuacion(puntuacion!);
    }
 
-   public bool BorrarPorId(int idPuntuacion)
+   public bool BorrarPorId(Puntuacion puntuacion)
    {
-       if (idPuntuacion <= 0)
-           throw new ArgumentOutOfRangeException(nameof(idPuntuacion), "El ID de la puntuación debe ser mayor a 0.");
-       return _repo.BorrarPorId(idPuntuacion);
+        if (puntuacion is null)
+            throw new ArgumentOutOfRangeException(nameof(puntuacion.IdPuntuacion), "No existe esta puntuación.");
+
+        if (puntuacion.IdPuntuacion <= 0)
+            throw new ArgumentOutOfRangeException(nameof(puntuacion.IdPuntuacion), "El ID de la puntuación debe ser mayor a 0.");
+        return _repo.BorrarPorId(puntuacion);
    }
 
    public Puntuacion? ObtenerPorId(int idPuntuacion)

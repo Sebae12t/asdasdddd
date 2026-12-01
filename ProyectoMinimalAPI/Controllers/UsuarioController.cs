@@ -16,7 +16,7 @@ public class UsuarioController : ControllerBase
     [HttpGet]
     public IActionResult GetAll() => Ok(_service.ObtenerTodos().Select(UsuarioResumenResponse.DesdeUsuario));
 
-    [HttpGet("{id:int}")]
+    [HttpGet("Obtener usuario por ID")]
     public IActionResult GetById(int id)
     {
         try
